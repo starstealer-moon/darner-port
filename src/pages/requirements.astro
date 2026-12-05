@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Darner Requirements: What Your PC Actually Needs"
+  description="Darner requirements explained: minimum and comfortable specs, the 32 GB memory floor, 8 GB GPU caveats, and why the list is a floor, not a guarantee."
+>
+  <section class="hero">
+    <p class="eyebrow">Requirements</p>
+    <h1>Darner requirements, without the marketing</h1>
+    <p class="lede">
+      The official list is a floor, not a guarantee. Match the floor first,
+      then expect performance to depend on the scene, the resolution and the
+      driver.
+    </p>
+  </section>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Component</th>
+          <th>Minimum</th>
+          <th>Comfortable</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Operating system</td>
+          <td>Windows 10 or 11, 64-bit</td>
+          <td>Windows 11, fully updated</td>
+        </tr>
+        <tr>
+          <td>CPU</td>
+          <td>AVX2: Ryzen 3000 or Intel 8th gen and newer</td>
+          <td>Fast 8-core desktop CPU</td>
+        </tr>
+        <tr>
+          <td>GPU (boot)</td>
+          <td>RTX 20 series or newer</td>
+          <td>RTX 40 or 50 series</td>
+        </tr>
+        <tr>
+          <td>GPU (frame generation)</td>
+          <td>RTX 40 at 2×, RTX 50 up to 6×</td>
+          <td>RTX 50 for 4× and 6×</td>
+        </tr>
+        <tr>
+          <td>Memory</td>
+          <td>32 GB</td>
+          <td>32 GB with headroom for Windows</td>
+        </tr>
+        <tr>
+          <td>Storage</td>
+          <td>SSD</td>
+          <td>NVMe SSD with free space for shader caches</td>
+        </tr>
+        <tr>
+          <td>Game build</td>
+          <td>Xbox Series build 1.0.2.1</td>
+          <td>Same build, clean dump</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <section class="section prose">
+    <p class="note">
+      The table combines the upstream README with community reports checked in
+      December 2026. "Comfortable" is not a tested configuration; it is the
+      hardware class that avoids the most common bottlenecks.
+    </p>
+
+    <h2>Why 32 GB is the real floor</h2>
+    <p>
+      The world load asks for more committed memory than a 16 GB machine can
+      back with RAM and page file. When that runs out you get error 1455 or an
+      out-of-memory crash, not a polite warning. A larger page file on an SSD
+      buys headroom, but it does not replace physical memory.
+    </p>
+    <p>
+      If you are hitting that wall, read
+      <a href="/fixes/#error-1455">the error 1455 fix</a> before buying
+      anything.
+    </p>
+
+    <h2>8 GB graphics cards</h2>
+    <p>
+      An 8 GB card can boot the game, but the texture budget is tight. Use the
+      Xbox Series S profile, lower texture quality, and keep ray tracing off.
+      Expect a lower and less stable frame rate than the tables on the
+      <a href="/performance/">performance page</a>.
+    </p>
+
+    <h2>Frame generation by card</h2>
+    <ul>
+      <li><strong>RTX 40:</strong> 2× frame generation.</li>
+      <li><strong>RTX 50:</strong> up to 6×, depending on the scene and build.</li>
+      <li><strong>RTX 20/30:</strong> AMD FSR 3 at 2×, not DLSS frame generation.</li>
+    </ul>
+
+    <h2>Linux and Steam Deck</h2>
+    <p>
+      The runtime is reported to work under Proton with caveats. Linux is not
+      the primary target, so expect extra driver and shader work. A Steam Deck
+      is below the GPU and memory floor and should be treated as an experiment,
+      not a supported configuration.
+    </p>
+
+    <h2>What to do next</h2>
+    <p>
+      If your machine meets the floor, follow the
+      <a href="/install/">install order</a>. If it does not, no setting on this
+      site will close the gap.
+    </p>
+  </section>
+</BaseLayout>

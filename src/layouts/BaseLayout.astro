@@ -1,0 +1,90 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  schema?: Record<string, unknown>;
+}
+
+const { title, description, schema } = Astro.props;
+const pathname = Astro.url.pathname;
+const canonical = new URL(pathname, Astro.site ?? Astro.url.origin).toString();
+
+const nav = [
+  { href: '/what-is-darner-port/', label: 'What it is' },
+  { href: '/install/', label: 'Install' },
+  { href: '/performance/', label: 'Performance' },
+  { href: '/fixes/', label: 'Fixes' },
+  { href: '/requirements/', label: 'Requirements' },
+  { href: '/faq/', label: 'FAQ' },
+];
+
+const isActive = (href: string) =>
+  pathname.replace(/\/$/, '') === href.replace(/\/$/, '');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#c2410c" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Darner Port Guide" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+
+    {schema && (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    )}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/">Darner <span>Port Guide</span></a>
+        <nav aria-label="Main">
+          <ul>
+            {nav.map((item) => (
+              <li>
+                <a href={item.href} class:list={{ active: isActive(item.href) }}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="container">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p class="disclaimer">
+          Unofficial fan guide. Not affiliated with the Darner developers,
+          Rockstar Games, or Take-Two Interactive. Darner is a compatibility
+          layer for a game you must already own. This site hosts no game files
+          and provides no downloads.
+        </p>
+        <p class="footer-meta">
+          © 2026 Darner Port Guide ·
+          <a href="/about/">About &amp; corrections</a> ·
+          <a href="/faq/">FAQ</a> ·
+          Last updated 5 December 2026
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

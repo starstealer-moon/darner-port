@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const faqs = [
+  {
+    q: 'Is there an official PC version of GTA VI?',
+    a: 'As of December 2026, no PC release has been announced. Anything that calls itself an official PC build is not one. Darner is a community compatibility layer, not a Rockstar product.',
+  },
+  {
+    q: 'Is Darner the same project as VIctory-NVIDIA?',
+    a: 'Yes. Darner is the renamed successor. The executable is now darner.exe, and the first start is reported to migrate settings and saves from the old victory folder.',
+  },
+  {
+    q: 'Is Darner a port or an emulator?',
+    a: 'Neither. It runs the game’s own x86-64 code and translates the console’s system and graphics calls to Windows. That makes it a compatibility layer.',
+  },
+  {
+    q: 'Does Darner include the game?',
+    a: 'No. It contains no game files, assets or game executable. You need your own dump of the Xbox Series build. This site does not host or link any game files.',
+  },
+  {
+    q: 'Is it safe to use?',
+    a: 'The project itself is open source and unsigned. The bigger risk is a fake copy. Use the project’s current official release page, compare the file hash, and never run an executable from a repack site.',
+  },
+  {
+    q: 'Will it run on an 8 GB graphics card?',
+    a: 'It can boot, but the texture budget is tight. Use the Series S profile, lower texture quality, and keep ray tracing off. Expect lower frame rates than the examples on this site.',
+  },
+  {
+    q: 'Does it work on Linux or Steam Deck?',
+    a: 'It runs under Proton with caveats. Linux is not the primary target, so expect extra driver and shader work. A Steam Deck is below the stated memory and GPU floor.',
+  },
+  {
+    q: 'Why only 20–40 fps on a high-end card?',
+    a: 'Darner translates console calls at runtime. That overhead lands on the CPU and shows up as a low native frame rate. Frame generation raises the displayed number, not the rate the game simulates.',
+  },
+  {
+    q: 'Where should I report a bug?',
+    a: 'Use the issue tracker linked from the project’s official release page. This site is an unofficial guide and does not run a support desk.',
+  },
+  {
+    q: 'Does this site provide downloads?',
+    a: 'No. This site only explains the process. It hosts no files, mirrors, repacks or one-click installers.',
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title="Darner Port FAQ: Safety, Requirements and Common Questions"
+  description="Answers to common questions about the Darner port: official status, safety, game ownership, 8 GB cards, Linux support and bug reporting."
+  schema={schema}
+>
+  <section class="hero">
+    <p class="eyebrow">FAQ</p>
+    <h1>Darner port: questions people ask first</h1>
+    <p class="lede">
+      Short answers to the questions that come up before installing anything.
+      Where a claim depends on the current build, it is marked as reported.
+    </p>
+  </section>
+
+  <div class="faq-list">
+    {faqs.map((item) => (
+      <details>
+        <summary>{item.q}</summary>
+        <div class="answer">
+          <p>{item.a}</p>
+        </div>
+      </details>
+    ))}
+  </div>
+
+  <section class="section prose">
+    <h2>Before you install</h2>
+    <p>
+      If your question is about a specific failure, the
+      <a href="/fixes/">fixes page</a> is more useful than a general answer.
+      If you are deciding whether your machine is ready, start with
+      <a href="/requirements/">requirements</a>.
+    </p>
+  </section>
+</BaseLayout>

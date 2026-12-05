@@ -1,0 +1,175 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Darner Install Guide: The Order That Works"
+  description="A step-by-step Darner install order for Windows: check the build, prepare the runtime, set the page file, and tune settings after the first launch."
+>
+  <section class="hero">
+    <p class="eyebrow">Install guide</p>
+    <h1>The Darner install order that works</h1>
+    <p class="lede">
+      Most failed first launches are not driver problems. They are
+      order-of-operations problems: the page file is too small, the runtime is
+      too old, or frame generation is switched on before the native frame rate
+      is stable.
+    </p>
+  </section>
+
+  <div class="callout">
+    <strong>No downloads here.</strong> This page only explains the process.
+    Get the runtime from the project's official release page, verify the file,
+    and use your own copy of the game.
+  </div>
+
+  <section class="section prose">
+    <h2>Before you start</h2>
+    <ul>
+      <li>Windows 10 or 11, 64-bit, fully updated, with the latest GPU driver.</li>
+      <li>An RTX 20 series card or newer, 32 GB of RAM, and an SSD with room for shader caches.</li>
+      <li>Your own dump of the Xbox Series build, version 1.0.2.1.</li>
+      <li>Enough free space for the page file and temporary shader data.</li>
+    </ul>
+    <p>
+      If any of these is missing, fix it first. The
+      <a href="/requirements/">requirements page</a> explains the floor and
+      why 32 GB of memory matters more than the GPU tier.
+    </p>
+  </section>
+
+  <section class="section">
+    <h2>Seven steps, in order</h2>
+    <ol class="steps">
+      <li>
+        <h3>Confirm the game build</h3>
+        <p class="step-meta">
+          <strong>What to do:</strong> check the version of your own dump before
+          launching anything.
+        </p>
+        <p class="step-meta">
+          <strong>Success looks like:</strong> build 1.0.2.1, the version the
+          current runtime targets.
+        </p>
+        <p class="step-meta">
+          <strong>If it fails:</strong> do not mix builds or patch files from
+          different sources. Start from a clean dump.
+        </p>
+      </li>
+      <li>
+        <h3>Update the Direct3D 12 runtime</h3>
+        <p class="step-meta">
+          <strong>What to do:</strong> on Windows 10, run
+          <code>darner.exe get-d3d12</code> or let the first start fetch the
+          runtime. The game needs Shader Model 6.6; the system DLL may stop at
+          6.5.
+        </p>
+        <p class="step-meta">
+          <strong>Success looks like:</strong> the component installs without
+          an error and the machine reboots cleanly.
+        </p>
+        <p class="step-meta">
+          <strong>If it fails:</strong> a black window that closes immediately
+          is usually this step. See
+          <a href="/fixes/#black-screen">the black screen fix</a>.
+        </p>
+      </li>
+      <li>
+        <h3>Raise the page file</h3>
+        <p class="step-meta">
+          <strong>What to do:</strong> set the page file to system managed, or
+          32–64 GB on a fast SSD. Close background apps that reserve large
+          amounts of memory.
+        </p>
+        <p class="step-meta">
+          <strong>Success looks like:</strong> the world loads without error
+          1455 or an out-of-memory crash.
+        </p>
+        <p class="step-meta">
+          <strong>If it fails:</strong> see
+          <a href="/fixes/#error-1455">error 1455</a>. A 32 GB machine can still
+          hit this in dense scenes.
+        </p>
+      </li>
+      <li>
+        <h3>Use a short path and verify the executable</h3>
+        <p class="step-meta">
+          <strong>What to do:</strong> put the runtime in a simple folder such
+          as <code>C:\Darner</code>. Compare the file hash with the release
+          page before adding any antivirus exclusion.
+        </p>
+        <p class="step-meta">
+          <strong>Success looks like:</strong> the executable stays in place
+          after a reboot and the hash matches.
+        </p>
+        <p class="step-meta">
+          <strong>If it fails:</strong> the file is unsigned and may be
+          quarantined. See
+          <a href="/fixes/#antivirus">the antivirus fix</a>.
+        </p>
+      </li>
+      <li>
+        <h3>First launch with safe settings</h3>
+        <p class="step-meta">
+          <strong>What to do:</strong> launch once, leave the settings alone,
+          and let shaders compile. Hold Shift at launch if you need safe mode.
+        </p>
+        <p class="step-meta">
+          <strong>Success looks like:</strong> a menu or the game world appears
+          within a few minutes, even if it stutters at first.
+        </p>
+        <p class="step-meta">
+          <strong>If it fails:</strong> a hang or device error has its own
+          entry: <a href="/fixes/#device-hung">0x887A0006</a>.
+        </p>
+      </li>
+      <li>
+        <h3>Set resolution and upscaling before frame generation</h3>
+        <p class="step-meta">
+          <strong>What to do:</strong> start at 1440p, DLSS Quality, ray
+          tracing off. Change one setting at a time.
+        </p>
+        <p class="step-meta">
+          <strong>Success looks like:</strong> a native frame rate you can hold
+          in the area you actually play. Around 30 native is the useful floor.
+        </p>
+        <p class="step-meta">
+          <strong>If it fails:</strong> stutter on first sight of a new area is
+          shader compilation, not a broken install. See
+          <a href="/fixes/#shader-stutter">shader stutter</a>.
+        </p>
+      </li>
+      <li>
+        <h3>Turn on frame generation last</h3>
+        <p class="step-meta">
+          <strong>What to do:</strong> enable DLSS frame generation only after
+          the native rate is stable. RTX 40 tops out at 2×, RTX 50 can reach
+          6×, and RTX 20/30 cards use FSR 3 at 2×.
+        </p>
+        <p class="step-meta">
+          <strong>Success looks like:</strong> the displayed rate rises and the
+          controls still feel predictable.
+        </p>
+        <p class="step-meta">
+          <strong>If it fails:</strong> a greyed-out option is covered on the
+          <a href="/fixes/#frame-gen-greyed">frame generation fix</a>.
+        </p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section prose">
+    <h2>After the first successful launch</h2>
+    <p>
+      Write down the settings that worked before you change anything else.
+      Compare your result with the <a href="/performance/">reported frame
+      rates</a>, but judge by frame time and stability rather than the biggest
+      number on screen.
+    </p>
+    <p>
+      If the game starts but something looks wrong, check
+      <a href="/fixes/">fixes</a> before reinstalling Windows or replacing a
+      driver.
+    </p>
+  </section>
+</BaseLayout>

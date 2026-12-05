@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="About the Darner Port Guide"
+  description="Who runs this unofficial Darner guide, how the information is checked, how to send a correction, and what the site does not do."
+>
+  <section class="hero">
+    <p class="eyebrow">About</p>
+    <h1>About this guide</h1>
+    <p class="lede">
+      An independent, unofficial field guide to the Darner compatibility
+      layer. It exists to collect the install order, the reported numbers and
+      the known failures in one place.
+    </p>
+  </section>
+
+  <div class="callout">
+    <strong>Not affiliated.</strong> This site is not connected to the Darner
+    developers, Rockstar Games or Take-Two Interactive. It does not speak for
+    the project and does not provide official support.
+  </div>
+
+  <section class="section prose">
+    <h2>What this site is</h2>
+    <p>
+      A small practice project built as a static website. Every page is
+      written in plain language, with links between the install guide, the
+      performance notes and the fixes. There are no accounts, no comments and
+      no downloads.
+    </p>
+
+    <h2>How the numbers are handled</h2>
+    <ul>
+      <li>Frame rates and version numbers are labelled as community-reported.</li>
+      <li>Claims that depend on a specific build are tied to a date.</li>
+      <li>Workarounds are presented as things to try, not as guarantees.</li>
+      <li>If a detail disagrees with the project’s current official release page, the official page wins.</li>
+    </ul>
+
+    <h2>What this site does not do</h2>
+    <ul>
+      <li>It does not host, mirror or link any game files, repacks or installers.</li>
+      <li>It does not provide one-to-one support or collect crash logs.</li>
+      <li>It does not use accounts, advertising or tracking.</li>
+      <li>It does not claim to be an official source.</li>
+    </ul>
+
+    <h2>Corrections</h2>
+    <p>
+      If a page is wrong or a workaround no longer applies, send the page
+      address and a source to
+      <a href="mailto:corrections@darnerportguide.com">corrections@darnerportguide.com</a>.
+      Corrections that come with a link to the upstream release notes or a
+      reproducible report are easiest to act on.
+    </p>
+
+    <h2>Privacy</h2>
+    <p>
+      This site sets no cookies, runs no analytics and has no login. The
+      hosting provider may keep standard request logs. External links open
+      other sites with their own policies.
+    </p>
+
+    <p class="note">Last updated 5 December 2026.</p>
+  </section>
+</BaseLayout>

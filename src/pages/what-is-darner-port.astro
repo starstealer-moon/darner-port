@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="What Is the Darner Port? Compatibility Layer, Explained"
+  description="Darner is not an official PC port and not an emulator. Here is what the compatibility layer does, what it needs from you, and how it differs from both."
+>
+  <section class="hero">
+    <p class="eyebrow">The basics</p>
+    <h1>What the Darner port actually is</h1>
+    <p class="lede">
+      Darner is a compatibility layer. It runs the game's own Xbox Series code
+      on Windows and translates the console's system and graphics calls as it
+      goes. That one sentence explains most of its limits.
+    </p>
+  </section>
+
+  <div class="callout">
+    <strong>Short version.</strong> You supply a copy of the game you already
+    own. Darner supplies the runtime. Nothing here is an official Rockstar
+    release.
+  </div>
+
+  <section class="section prose">
+    <h2>Port, emulator or compatibility layer?</h2>
+    <p>
+      These three words get used interchangeably in forum posts. They are not
+      the same thing, and the difference predicts how the software behaves.
+    </p>
+  </section>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Question</th>
+          <th>Official PC port</th>
+          <th>Emulator</th>
+          <th>Darner</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>What runs</td>
+          <td>A build made for Windows</td>
+          <td>Console code in a simulated machine</td>
+          <td>The game's own x86-64 console code</td>
+        </tr>
+        <tr>
+          <td>How it works</td>
+          <td>Compiled for PC from the start</td>
+          <td>Recreates console hardware</td>
+          <td>Translates system and graphics calls to Windows</td>
+        </tr>
+        <tr>
+          <td>Game files</td>
+          <td>Sold with the PC version</td>
+          <td>You supply a dump</td>
+          <td>You supply a dump</td>
+        </tr>
+        <tr>
+          <td>Maturity</td>
+          <td>Finished product</td>
+          <td>Varies by project</td>
+          <td>Early software with known breakage</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <section class="section prose">
+    <h2>What it is not</h2>
+    <ul>
+      <li>
+        <strong>Not an official PC version.</strong> No PC release has been
+        announced. A build that calls itself official is not one.
+      </li>
+      <li>
+        <strong>Not an emulator.</strong> Consoles in this generation already
+        use x86-64, so there is no whole machine to simulate.
+      </li>
+      <li>
+        <strong>Not a game download.</strong> Darner contains no assets and no
+        game executable. This site does not host or link any game files.
+      </li>
+    </ul>
+
+    <h2>Where the name comes from</h2>
+    <p>
+      The project started as <strong>VIctory-NVIDIA</strong> and later moved to
+      the Darner name after a period of takedowns and host changes. The
+      executable is now <code>darner.exe</code>, and the first start is
+      reported to migrate settings and saves from the old victory folder.
+      Because the project has changed hosts, verify that any download comes
+      from the release page the project currently points to.
+    </p>
+
+    <h2>What it needs from you</h2>
+    <ul>
+      <li>Your own dump of the Xbox Series build, version 1.0.2.1.</li>
+      <li>Windows 10 or 11, 64-bit, with a recent GPU driver.</li>
+      <li>An RTX 20 series card or newer, 32 GB of RAM and an SSD.</li>
+    </ul>
+    <p>
+      The full table is on the <a href="/requirements/">requirements page</a>.
+      If the game boots but looks wrong, go straight to
+      <a href="/fixes/">fixes</a> rather than changing settings at random.
+    </p>
+
+    <h2>What "early software" means in practice</h2>
+    <p>
+      The world renders, but reported frame rates sit in the 20s and 30s on
+      high-end cards, and some effects are still broken. A new release can
+      change behaviour overnight — including fixes that make an old workaround
+      unnecessary, or regressions that bring an old failure back.
+    </p>
+    <p>
+      Read the <a href="/performance/">performance page</a> with that in mind:
+      every number is a report, not a benchmark run by this site.
+    </p>
+  </section>
+
+  <div class="sources">
+    <p>
+      <strong>Sources and status.</strong> This page summarises the upstream
+      README, release notes and public community reports checked in December
+      2026. Where a claim depends on the current build, it is marked as
+      reported. If a detail here disagrees with the official release page, the
+      official page wins.
+    </p>
+  </div>
+</BaseLayout>

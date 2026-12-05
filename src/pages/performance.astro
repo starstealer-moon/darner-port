@@ -1,0 +1,157 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Darner Performance: Reported FPS and What They Mean"
+  description="Community-reported Darner frame rates by GPU and scene, how frame generation changes the number, and why native frame time matters more than the counter."
+>
+  <section class="hero">
+    <p class="eyebrow">Performance</p>
+    <h1>Darner performance: read the frame time, not the headline</h1>
+    <p class="lede">
+      The tables below are community reports, not measurements taken by this
+      site. Every figure depends on the scene, the build, the driver, the
+      resolution and what else is running on the machine.
+    </p>
+  </section>
+
+  <div class="callout">
+    <strong>Numbers are examples.</strong> Treat them as a range to compare
+    against your own machine, not as a target the software promises. Check the
+    upstream release notes for the build you are running.
+  </div>
+
+  <section class="section">
+    <h2>Reported native frame rate</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>GPU</th>
+            <th>Resolution and settings</th>
+            <th>Scene</th>
+            <th>Native FPS</th>
+            <th>Frame generation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>RTX 5070</td>
+            <td>1440p, DLSS Quality</td>
+            <td>Open areas</td>
+            <td>26–30</td>
+            <td>Off</td>
+          </tr>
+          <tr>
+            <td>RTX 4090</td>
+            <td>1440p</td>
+            <td>Open areas</td>
+            <td>30–45</td>
+            <td>Off</td>
+          </tr>
+          <tr>
+            <td>RTX 4090</td>
+            <td>1440p</td>
+            <td>Dense city</td>
+            <td>23–26</td>
+            <td>Off</td>
+          </tr>
+          <tr>
+            <td>RTX 4090</td>
+            <td>1440p</td>
+            <td>Dense city</td>
+            <td>~30</td>
+            <td>2× → ~60 displayed</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">
+      Reported by community testers on high-end desktop CPUs in December 2026.
+      Results on laptops, older CPUs and 4K displays will be lower.
+    </p>
+  </section>
+
+  <section class="section prose">
+    <h2>What frame generation actually changes</h2>
+    <p>
+      Frame generation inserts synthesised frames between rendered frames. It
+      raises the displayed rate; it does not raise the rate the game simulates.
+      The controls still respond at the native rate.
+    </p>
+  </section>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Native FPS</th>
+          <th>Multiplier</th>
+          <th>Displayed FPS</th>
+          <th>Card support</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>30</td>
+          <td>2×</td>
+          <td>60</td>
+          <td>RTX 40, RTX 50, RTX 20/30 via FSR 3</td>
+        </tr>
+        <tr>
+          <td>30</td>
+          <td>4×</td>
+          <td>120</td>
+          <td>RTX 50 only</td>
+        </tr>
+        <tr>
+          <td>30</td>
+          <td>6×</td>
+          <td>180</td>
+          <td>RTX 50 only</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <section class="section prose">
+    <p>
+      Below 30 native frames per second, the picture feels smoother than the
+      controls do. Stabilise the base rate first, then turn frame generation
+      on. A steady 30 with 2× is usually a better experience than an unstable
+      45 with 6×.
+    </p>
+
+    <h2>What moves the number most</h2>
+    <ul>
+      <li><strong>Scene density.</strong> A dense city block can cost 30–40% of the frame rate compared with open road.</li>
+      <li><strong>CPU single-core speed.</strong> Translation overhead lands on the CPU, so a fast gaming CPU matters as much as the GPU.</li>
+      <li><strong>First-sight shaders.</strong> The first minutes in a new district include compilation work; that is not representative.</li>
+      <li><strong>VRAM and system memory.</strong> Running out causes stutter or a crash rather than a smooth frame-rate drop.</li>
+      <li><strong>Driver and build.</strong> A new release can move performance in either direction.</li>
+    </ul>
+
+    <h2>What to compare instead of FPS</h2>
+    <p>
+      Watch frame time and consistency. A locked 30 with even pacing feels
+      better than a 60 that swings between 40 and 90. If the frame-time graph
+      spikes when you enter a district, read
+      <a href="/fixes/#shader-stutter">shader stutter</a>.
+    </p>
+    <p>
+      Hardware floors are on the <a href="/requirements/">requirements page</a>.
+      If your card is below the floor, no setting will turn it into a playable
+      experience.
+    </p>
+  </section>
+
+  <div class="sources">
+    <p>
+      <strong>Sources and status.</strong> Figures are drawn from public
+      community reports and the upstream README checked in December 2026. This
+      site does not run its own benchmark suite and does not guarantee any
+      frame rate.
+    </p>
+  </div>
+</BaseLayout>

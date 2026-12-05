@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const facts = [
+  { label: 'Latest release', value: 'v2026.12.03.01', note: 'Reported upstream' },
+  { label: 'Platform', value: 'Windows 10 / 11', note: '64-bit only' },
+  { label: 'GPU floor', value: 'RTX 20 series', note: 'Mesh shaders required' },
+  { label: 'Reported frame rate', value: '23–45 fps', note: 'RTX 4090 · 1440p' },
+];
+
+const cards = [
+  {
+    href: '/what-is-darner-port/',
+    title: 'What it is',
+    text: 'A compatibility layer, not a PC port and not an emulator. Here is the difference that matters.',
+  },
+  {
+    href: '/install/',
+    title: 'Install order',
+    text: 'The seven steps that avoid most failed first launches, in the order that works.',
+  },
+  {
+    href: '/performance/',
+    title: 'Performance',
+    text: 'Reported frame rates by card and scene, plus what frame generation really changes.',
+  },
+  {
+    href: '/fixes/',
+    title: 'Fixes',
+    text: 'Black screen, error 1455, device hangs, shader stutter and the other common failures.',
+  },
+  {
+    href: '/requirements/',
+    title: 'Requirements',
+    text: 'The real hardware floor, the 32 GB memory rule, and the 8 GB graphics card caveat.',
+  },
+  {
+    href: '/faq/',
+    title: 'FAQ',
+    text: 'Safety, game ownership, Linux support and the questions people ask before trying it.',
+  },
+];
+---
+
+<BaseLayout
+  title="Darner Port Guide (2026): What It Is, Install & Fixes"
+  description="An unofficial guide to the Darner port: what it is, the install order that works, reported frame rates, and fixes for common failures."
+>
+  <section class="hero">
+    <p class="eyebrow">Unofficial field guide · Updated 5 December 2026</p>
+    <h1>Darner Port: what it is, how to install it, and why it breaks</h1>
+    <p class="lede">
+      Darner is a compatibility layer that runs the Xbox Series build of Grand
+      Theft Auto VI on Windows from a copy you already own. This guide covers
+      the install order that works, the settings that actually matter, and the
+      failures you are most likely to hit.
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" href="/install/">Start with the install order</a>
+      <a class="btn" href="/what-is-darner-port/">What is Darner?</a>
+    </div>
+  </section>
+
+  <div class="callout">
+    <strong>Read this first.</strong> Darner is not an official PC version, and
+    it is not an emulator. It contains no game files. This site hosts no files
+    and offers no downloads — you need your own copy of the game.
+  </div>
+
+  <section class="facts" aria-label="Key facts">
+    {facts.map((fact) => (
+      <div class="fact">
+        <span class="label">{fact.label}</span>
+        <span class="value">{fact.value}</span>
+        <span class="note">{fact.note}</span>
+      </div>
+    ))}
+  </section>
+
+  <section class="section">
+    <h2>Pick your next step</h2>
+    <div class="cards">
+      {cards.map((card) => (
+        <a class="card" href={card.href}>
+          <h3>{card.title}</h3>
+          <p>{card.text}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>The order that saves you an evening</h2>
+    <p class="prose">
+      Most first-launch failures are order-of-operations problems. Work through
+      these three checks before you change a single graphics setting.
+    </p>
+    <ol class="steps">
+      <li>
+        <h3>Check the build and the hardware</h3>
+        <p class="step-meta">
+          <strong>Do this:</strong> confirm your game build, GPU, memory and
+          free SSD space.
+          <a href="/requirements/">See the requirement table</a>.
+        </p>
+      </li>
+      <li>
+        <h3>Follow the install order exactly</h3>
+        <p class="step-meta">
+          <strong>Do this:</strong> prepare Windows and the page file before
+          the first launch, then tune settings.
+          <a href="/install/">Open the install guide</a>.
+        </p>
+      </li>
+      <li>
+        <h3>If something breaks, check the known failures</h3>
+        <p class="step-meta">
+          <strong>Do this:</strong> match the symptom before reinstalling
+          anything. <a href="/fixes/">Open the fixes page</a>.
+        </p>
+      </li>
+    </ol>
+  </section>
+
+  <p class="note">
+    Frame rates and version numbers on this site are community-reported and
+    change with the build, driver, scene and resolution. They are a starting
+    point, not a promise. All figures were checked in December 2026.
+  </p>
+</BaseLayout>

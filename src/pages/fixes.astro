@@ -1,0 +1,175 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Darner Fixes: Black Screen, Error 1455, Stutter and More"
+  description="Six reported Darner failures and their workarounds: black screen, error 1455, 0x887A0006, shader stutter, frame generation and antivirus."
+>
+  <section class="hero">
+    <p class="eyebrow">Troubleshooting</p>
+    <h1>The six failures behind most Darner support posts</h1>
+    <p class="lede">
+      Start here before reinstalling Windows or replacing a driver. Match the
+      symptom first, change one thing at a time, and note what you changed.
+    </p>
+  </section>
+
+  <div class="callout">
+    <strong>These are workarounds, not official support.</strong> If a step
+    makes things worse, undo it before trying the next one. Report confirmed
+    bugs on the project's official issue tracker, not to this site.
+  </div>
+
+  <article class="issue" id="black-screen">
+    <span class="tag">Windows 10</span>
+    <h2>Black screen, then the process closes</h2>
+    <p>
+      <strong>Symptom.</strong> A black window appears for a few seconds and
+      then disappears, with no useful error message.
+    </p>
+    <p>
+      <strong>Likely cause.</strong> The Direct3D 12 runtime is too old. The
+      game needs Shader Model 6.6, while the system DLL may stop at 6.5.
+    </p>
+    <p>
+      <strong>What to try.</strong> Run <code>darner.exe get-d3d12</code> and
+      let it install the component, or let the first start fetch it. Reboot and
+      launch again. Confirm the GPU driver is current before trying anything
+      more drastic.
+    </p>
+    <p>
+      <strong>Related.</strong>
+      <a href="/install/">Install step 2</a> covers the same check before the
+      first launch.
+    </p>
+  </article>
+
+  <article class="issue" id="error-1455">
+    <span class="tag">Memory</span>
+    <h2>Error 1455 or an out-of-memory crash</h2>
+    <p>
+      <strong>Symptom.</strong> The world starts to load, then the process
+      exits with error 1455 or a memory-related crash.
+    </p>
+    <p>
+      <strong>Likely cause.</strong> The game asks for more committed memory
+      than the page file can supply. Windows can only back memory with RAM plus
+      page file.
+    </p>
+    <p>
+      <strong>What to try.</strong> Set the page file to system managed, or
+      32–64 GB on an SSD. Close background applications that reserve large
+      amounts of memory. Keep 32 GB of RAM as the practical floor.
+    </p>
+    <p>
+      <strong>Related.</strong>
+      <a href="/requirements/">Requirements</a> explains why memory is the real
+      limit, not the GPU tier.
+    </p>
+  </article>
+
+  <article class="issue" id="device-hung">
+    <span class="tag">GPU</span>
+    <h2>0x887A0006: the device hung</h2>
+    <p>
+      <strong>Symptom.</strong> The screen freezes or the game closes with a
+      device-hung error, most often during a cutscene or at a high preset.
+    </p>
+    <p>
+      <strong>Likely cause.</strong> A demanding scene on an RTX 50 card at 4K
+      with ray tracing enabled. The GPU stops responding before the frame
+      completes.
+    </p>
+    <p>
+      <strong>What to try.</strong> Drop to 1440p, turn ray tracing off, and
+      hold Shift at launch to enter safe mode. Replay the scene. If it only
+      happens in one location, treat it as a known breakage and avoid that
+      preset there.
+    </p>
+    <p>
+      <strong>Related.</strong>
+      <a href="/performance/">Performance</a> shows what the card can hold at
+      1440p.
+    </p>
+  </article>
+
+  <article class="issue" id="shader-stutter">
+    <span class="tag">Stutter</span>
+    <h2>Stutter when entering a new area</h2>
+    <p>
+      <strong>Symptom.</strong> The first minute in a new district hitches
+      repeatedly, then settles down.
+    </p>
+    <p>
+      <strong>Likely cause.</strong> Shaders are translated the first time the
+      game sees them. The work happens on the CPU and shows up as spikes.
+    </p>
+    <p>
+      <strong>What to try.</strong> Let the first minutes finish before judging
+      performance. If it repeats in every new area, use
+      <strong>PRELOAD SHADERS</strong> in the F1 settings panel. Check that the
+      SSD has free space and that background downloads are not competing for
+      I/O.
+    </p>
+    <p>
+      <strong>Related.</strong>
+      <a href="/performance/">Performance</a> explains why the first minutes
+      are not representative.
+    </p>
+  </article>
+
+  <article class="issue" id="frame-gen-greyed">
+    <span class="tag">Settings</span>
+    <h2>Frame generation is greyed out</h2>
+    <p>
+      <strong>Symptom.</strong> The frame generation option is visible but
+      cannot be selected.
+    </p>
+    <p>
+      <strong>Likely cause.</strong> It needs DLSS upscaling enabled, a
+      supported card, and the right runtime. RTX 20/30 cards use AMD FSR 3
+      instead and are capped at 2×.
+    </p>
+    <p>
+      <strong>What to try.</strong> Turn DLSS upscaling on first, confirm the
+      card tier on the <a href="/performance/">performance page</a>, and update
+      the GPU driver. If the option stays greyed out, the current build may not
+      support it on your card yet.
+    </p>
+  </article>
+
+  <article class="issue" id="antivirus">
+    <span class="tag">Security</span>
+    <h2>Antivirus deletes darner.exe</h2>
+    <p>
+      <strong>Symptom.</strong> The executable disappears after download or
+      after a scan.
+    </p>
+    <p>
+      <strong>Likely cause.</strong> The executable is unsigned, so heuristic
+      scanning flags it. A substituted file looks identical, which is why
+      source matters more than the scan result.
+    </p>
+    <p>
+      <strong>What to try.</strong> Verify the file came from the project's
+      current official release page and compare its hash before adding an
+      exclusion. Never exclude a file from a repack site or an unknown mirror.
+    </p>
+    <p>
+      <strong>Related.</strong>
+      <a href="/about/">About this guide</a> explains what this site does and
+      does not provide.
+    </p>
+  </article>
+
+  <section class="section prose">
+    <h2>Still broken?</h2>
+    <p>
+      Re-read the <a href="/install/">install order</a> before changing
+      hardware settings. If the symptom is not listed here, check the
+      <a href="/faq/">FAQ</a> and the project's official issue tracker. This
+      site does not collect logs or provide one-to-one support.
+    </p>
+  </section>
+</BaseLayout>
