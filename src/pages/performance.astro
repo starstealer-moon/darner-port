@@ -3,16 +3,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-  title="Darner Performance: Reported FPS and What They Mean"
-  description="Community-reported Darner frame rates by GPU and scene, how frame generation changes the number, and why native frame time matters more than the counter."
+  title="Darner Port Performance: Reported FPS and What They Mean"
+  description="Community-reported Darner port frame rates by GPU and scene, how frame generation changes the number, and why frame time matters more than the counter."
 >
   <section class="hero">
     <p class="eyebrow">Performance</p>
-    <h1>Darner performance: read the frame time, not the headline</h1>
+    <h1>Darner port performance: read the frame time, not the headline</h1>
     <p class="lede">
-      The tables below are community reports, not measurements taken by this
-      site. Every figure depends on the scene, the build, the driver, the
-      resolution and what else is running on the machine.
+      The Darner port tables below are community reports, not measurements
+      taken by this site. Every figure depends on the scene, the build, the
+      driver, the resolution and what else is running on the machine.
     </p>
   </section>
 
@@ -23,7 +23,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </div>
 
   <section class="section">
-    <h2>Reported native frame rate</h2>
+    <h2>Reported Darner port frame rate</h2>
     <div class="table-wrap">
       <table>
         <thead>
@@ -68,13 +68,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </table>
     </div>
     <p class="note">
-      Reported by community testers on high-end desktop CPUs in December 2026.
-      Results on laptops, older CPUs and 4K displays will be lower.
+      Reported Darner port figures come from community testers on high-end
+      desktop CPUs in December 2026. Results on laptops, older CPUs and 4K
+      displays will be lower.
     </p>
   </section>
 
   <section class="section prose">
-    <h2>What frame generation actually changes</h2>
+    <h2>What frame generation changes in the Darner port</h2>
     <p>
       Frame generation inserts synthesised frames between rendered frames. It
       raises the displayed rate; it does not raise the rate the game simulates.
@@ -123,7 +124,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       45 with 6×.
     </p>
 
-    <h2>What moves the number most</h2>
+    <h2>What moves Darner port performance most</h2>
     <ul>
       <li><strong>Scene density.</strong> A dense city block can cost 30–40% of the frame rate compared with open road.</li>
       <li><strong>CPU single-core speed.</strong> Translation overhead lands on the CPU, so a fast gaming CPU matters as much as the GPU.</li>
@@ -134,9 +135,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     <h2>What to compare instead of FPS</h2>
     <p>
-      Watch frame time and consistency. A locked 30 with even pacing feels
-      better than a 60 that swings between 40 and 90. If the frame-time graph
-      spikes when you enter a district, read
+      Watch Darner port frame time and consistency. A locked 30 with even
+      pacing feels better than a 60 that swings between 40 and 90. If the
+      frame-time graph spikes when you enter a district, read
       <a href="/fixes/#shader-stutter">shader stutter</a>.
     </p>
     <p>
@@ -148,10 +149,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   <div class="sources">
     <p>
-      <strong>Sources and status.</strong> Figures are drawn from public
-      community reports and the upstream README checked in December 2026. This
-      site does not run its own benchmark suite and does not guarantee any
-      frame rate.
+      <strong>Sources and status.</strong> Darner port figures are drawn from
+      public community reports and the upstream README checked in December
+      2026. This site does not run its own benchmark suite and does not
+      guarantee any frame rate.
     </p>
   </div>
 </BaseLayout>
