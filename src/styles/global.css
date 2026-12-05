@@ -476,6 +476,37 @@ details[open] summary {
 
 /* Footer */
 
+.ad-slot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 40px;
+  font-size: 0.82rem;
+}
+
+.ad-label {
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ad-link {
+  padding: 8px 14px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  background: var(--soft);
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.ad-link:hover {
+  border-color: var(--accent);
+  color: var(--accent-dark);
+}
+
 .site-footer {
   border-top: 1px solid var(--line);
   padding: 32px 0 56px;
